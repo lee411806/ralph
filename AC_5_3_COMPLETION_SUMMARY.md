@@ -114,7 +114,7 @@ All acceptance criteria requirements have been implemented and tested.
 - Proper HTTP status codes
 
 ### ✅ Requirement 6: International Support
-- Korean characters: '이재용', '백엔드 엔지니어'
+- Korean characters: '홍길동', '백엔드 엔지니어'
 - Mixed Korean/English: 'Senior Backend 엔지니어'
 - Special characters: 'C++', 'Java', URLs with +
 - Email formats: user+tag@domain.com

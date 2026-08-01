@@ -1,5 +1,5 @@
 /**
- * Scraper module for MorningFit
+ * Scraper module for 레쥬메치
  * Collects job postings from Wanted by infinite scrolling
  * Supports both fixture mode (deterministic test data) and live mode (actual scraping)
  */

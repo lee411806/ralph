@@ -1,4 +1,4 @@
-# MorningFit Acceptance Gate — Phase 0-2 COMPLETE ✅
+# 레쥬메치 Acceptance Gate — Phase 0-2 COMPLETE ✅
 
 **Status**: READY FOR PHASE 3-5 IMPLEMENTATION
 
@@ -21,7 +21,7 @@ SCRAPE_MODE=fixture npm run verify:acceptance
 | Criterion | Expected | Actual | Status |
 |-----------|----------|--------|--------|
 | **Fixture Mode** | SCRAPE_MODE=fixture | ✓ Enabled | ✅ |
-| **Resume Load** | fixtures/resume.golden.json | ✓ Loaded (이재용) | ✅ |
+| **Resume Load** | fixtures/resume.golden.json | ✓ Loaded (홍길동) | ✅ |
 | **Raw Record Count** | 50 | 50 | ✅ |
 | **Unique Count** | 47 | 47 | ✅ |
 | **Scored Count** | 47 | 47 | ✅ |
@@ -293,6 +293,6 @@ For Phase 5 completion:
 
 ---
 
-**MorningFit — 자는 동안 매칭, 아침엔 나에게 맞는 공고에 지원만.**
+**레쥬메치 — 자는 동안 매칭, 아침엔 나에게 맞는 공고에 지원만.**
 
 Phase 0-2 ✅ Complete | Phase 3-5 Ready for Implementation

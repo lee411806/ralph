@@ -1,5 +1,5 @@
 /**
- * Utility functions for MorningFit
+ * Utility functions for 레쥬메치
  */
 
 export function formatScore(score: number): string {

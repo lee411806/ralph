@@ -1,5 +1,5 @@
 /**
- * Matcher module for MorningFit
+ * Matcher module for 레쥬메치
  * Implements the rubric-based scoring system for job/resume matching
  * Rubric: Domain (30) + Stack (30) + Level (20) + Keyword (20) = 0-100 total
  *

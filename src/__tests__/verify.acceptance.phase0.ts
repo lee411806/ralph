@@ -1,5 +1,5 @@
 /**
- * Phase 0 Acceptance Test for MorningFit
+ * Phase 0 Acceptance Test for 레쥬메치
  * Validates project structure and fixtures without requiring full pipeline
  *
  * Runs as: SCRAPE_MODE=fixture npm run verify:acceptance
@@ -103,7 +103,7 @@ function validateJobStructure(jobs: WantedRawRecord[]): void {
 
 async function runAcceptanceTest(): Promise<void> {
   console.log('='.repeat(70));
-  console.log('MorningFit Phase 0 - Acceptance Verification');
+  console.log('레쥬메치 Phase 0 - Acceptance Verification');
   console.log('='.repeat(70));
   console.log();
 

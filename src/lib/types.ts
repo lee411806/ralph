@@ -1,5 +1,5 @@
 /**
- * Core type definitions for MorningFit
+ * Core type definitions for 레쥬메치
  * Covers Resume, JobPosting, MatchResult, ApplicationStatus, Run, and scoring models
  */
 

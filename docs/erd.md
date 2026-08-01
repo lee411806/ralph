@@ -1,4 +1,4 @@
-# ERD — MorningFit
+# ERD — 레쥬메치
 
 > [prd.md](./prd.md) 기반 데이터 모델(mermaid). 로컬 SQLite + Prisma 전제(확장 시 PostgreSQL 스왑).
 

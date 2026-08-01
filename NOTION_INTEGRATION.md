@@ -1,10 +1,10 @@
-# Notion API Resume Integration — MorningFit
+# Notion API Resume Integration — 레쥬메치
 
-This document describes the Notion API integration for resume ingestion in MorningFit (AC 5.2).
+This document describes the Notion API integration for resume ingestion in 레쥬메치 (AC 5.2).
 
 ## Overview
 
-MorningFit supports importing resume data from Notion pages. Users can maintain their resume in Notion and have MorningFit automatically parse it into the app's resume schema.
+레쥬메치 supports importing resume data from Notion pages. Users can maintain their resume in Notion and have 레쥬메치 automatically parse it into the app's resume schema.
 
 ## Architecture
 
@@ -99,7 +99,7 @@ SCRAPE_MODE=live  # or "fixture"
 ### Setting Up Notion API Key
 
 1. Create a Notion integration: https://www.notion.com/my-integrations
-2. Give it a name (e.g., "MorningFit Resume Importer")
+2. Give it a name (e.g., "레쥬메치 Resume Importer")
 3. Copy the Internal Integration Token
 4. Add to `.env.local`:
    ```

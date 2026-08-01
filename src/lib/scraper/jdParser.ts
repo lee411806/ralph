@@ -1,5 +1,5 @@
 /**
- * JD Parser and Deduplicator — MorningFit
+ * JD Parser and Deduplicator — 레쥬메치
  *
  * Rules (deterministic, immutable):
  * (a) Missing source_job_id → excluded BEFORE dedupe, NOT counted in ANY count

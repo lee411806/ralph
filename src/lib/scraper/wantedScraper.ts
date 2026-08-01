@@ -1,5 +1,5 @@
 /**
- * Wanted Live Scraper — MorningFit
+ * Wanted Live Scraper — 레쥬메치
  *
  * Scrapes wanted.co.kr/wdlist/518 with infinite scroll to the end.
  * Uses Playwright with saved session (storageState).

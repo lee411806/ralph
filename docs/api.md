@@ -1,4 +1,4 @@
-# API 명세서 — MorningFit
+# API 명세서 — 레쥬메치
 
 > [prd.md](./prd.md)·[erd.md](./erd.md) 기반. Next.js API Route(REST) + 주요 플로우 시퀀스(mermaid).
 > 공통 응답 표준: `{ "ok": boolean, "data"?: any, "error"?: { "code": string, "message": string } }`

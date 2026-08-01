@@ -1,7 +1,7 @@
-# MorningFit Implementation Status
+# 레쥬메치 Implementation Status
 
 ## Overview
-MorningFit — Resume-based Job Posting Curation Agent
+레쥬메치 — Resume-based Job Posting Curation Agent
 - **Goal**: Scrape Wanted job listings → Parse JDs → Score against resume → Display ranked dashboard → User applies directly
 - **Stack**: TypeScript/Node, Next.js App Router, Playwright, Prisma/SQLite, Claude API
 - **Acceptance Gate**: `npm run verify:acceptance` (SCRAPE_MODE=fixture) must pass deterministically

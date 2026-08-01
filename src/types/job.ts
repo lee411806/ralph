@@ -1,5 +1,5 @@
 /**
- * Job posting types for MorningFit scraping pipeline
+ * Job posting types for 레쥬메치 scraping pipeline
  */
 
 /**

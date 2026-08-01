@@ -277,7 +277,7 @@ describe('AC 5.3 — Manual Resume Input', () => {
    */
   it('should support international characters in resume data', async () => {
     const intlResume: TestResume = {
-      name: '이재용', // Korean name
+      name: '홍길동', // Korean name
       email: 'jaeyong@example.com',
       position: '백엔드 엔지니어', // Korean position
       experience_years: 4,
@@ -286,7 +286,7 @@ describe('AC 5.3 — Manual Resume Input', () => {
     };
 
     // Verify internationalization support
-    expect(intlResume.name).toBe('이재용');
+    expect(intlResume.name).toBe('홍길동');
     expect(intlResume.position).toBe('백엔드 엔지니어');
     expect(intlResume.domains.includes('백엔드')).toBe(true);
   });

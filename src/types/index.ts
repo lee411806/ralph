@@ -1,5 +1,5 @@
 /**
- * Central type definitions for MorningFit
+ * Central type definitions for 레쥬메치
  * Covers all entities: Resume, JobPosting, MatchResult, ApplicationStatus, Run
  */
 

@@ -45,7 +45,7 @@ describe('Fixture Mode Resume Loader', () => {
       const resume = await loadResumeFromFixture();
 
       expect(resume).toBeDefined();
-      expect(resume.name).toBe('이재용');
+      expect(resume.name).toBe('홍길동');
       expect(resume.email).toBe('sample@example.com');
       expect(resume.position).toBe('백엔드 개발자');
       expect(resume.experience_years).toBe(2);

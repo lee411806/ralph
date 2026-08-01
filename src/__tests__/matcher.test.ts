@@ -16,7 +16,7 @@ import type { WantedRawRecord } from '../lib/types';
 
 async function runMatcherTest(): Promise<void> {
   console.log('='.repeat(70));
-  console.log('MorningFit Phase 2 - Matcher (F4) Acceptance Test');
+  console.log('레쥬메치 Phase 2 - Matcher (F4) Acceptance Test');
   console.log('='.repeat(70));
   console.log();
 

@@ -1,5 +1,5 @@
 /**
- * Rubric Scorer — MorningFit
+ * Rubric Scorer — 레쥬메치
  *
  * Scoring model: 30/30/20/20 = domain/stack/level/keyword
  * - Domain: SOFT boost (unrelated → low score, never excluded)

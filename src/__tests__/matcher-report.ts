@@ -11,7 +11,7 @@ import type { WantedRawRecord } from '../lib/types';
 
 async function generateReport(): Promise<void> {
   console.log('='.repeat(80));
-  console.log('MorningFit Matcher (F4) - Full Report');
+  console.log('레쥬메치 Matcher (F4) - Full Report');
   console.log('='.repeat(80));
   console.log();
 

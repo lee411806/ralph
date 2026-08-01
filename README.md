@@ -1,8 +1,8 @@
-# MorningFit — 이력서 맞춤 채용 큐레이터
+# 레쥬메치 — 이력서 맞춤 채용 큐레이터
 
 > Sleep while we find your perfect job. Review curated matches in the morning. Apply directly on Wanted.
 
-**MorningFit** automatically scrapes Wanted job listings, matches them against your resume using an intelligent rubric, and presents a ranked dashboard so you can focus on what matters: reviewing relevant opportunities and applying directly.
+**레쥬메치** automatically scrapes Wanted job listings, matches them against your resume using an intelligent rubric, and presents a ranked dashboard so you can focus on what matters: reviewing relevant opportunities and applying directly.
 
 ## 🌐 Live Demo
 
@@ -380,4 +380,4 @@ MIT
 
 ---
 
-**MorningFit** © 2026 | 자는 동안 매칭, 아침엔 나에게 맞는 공고에 지원만.
+**레쥬메치** © 2026 | 자는 동안 매칭, 아침엔 나에게 맞는 공고에 지원만.

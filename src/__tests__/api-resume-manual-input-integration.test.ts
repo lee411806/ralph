@@ -202,12 +202,12 @@ describe('AC 5.3 — Manual Resume Input (Integration)', () => {
    */
   it('should support international characters in resume data', () => {
     const intlResume = createValidResume({
-      name: '이재용', // Korean
+      name: '홍길동', // Korean
       position: '백엔드 엔지니어', // Korean
       summary: '분산 시스템 전문가', // Korean
     });
 
-    expect(intlResume.name).toBe('이재용');
+    expect(intlResume.name).toBe('홍길동');
     expect(intlResume.position).toBe('백엔드 엔지니어');
     expect(intlResume.summary).toBe('분산 시스템 전문가');
   });

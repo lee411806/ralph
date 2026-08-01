@@ -1,5 +1,5 @@
 /**
- * Pipeline Orchestrator — MorningFit
+ * Pipeline Orchestrator — 레쥬메치
  *
  * Coordinates: Load → Parse/Dedupe → Score → Report
  *

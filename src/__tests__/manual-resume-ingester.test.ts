@@ -99,14 +99,14 @@ describe('AC 5.3 — Manual Resume Ingester', () => {
 
     it('supports Korean and mixed international characters', () => {
       const resume = ingestResumeFromManualInput({
-        name: '이재용',
+        name: '홍길동',
         email: 'jaeyong@example.com',
         position: '백엔드 엔지니어',
         experience_years: 4,
         skills: ['TypeScript', 'Node.js'],
         domains: ['백엔드', 'DevOps'],
       });
-      expect(resume.name).toBe('이재용');
+      expect(resume.name).toBe('홍길동');
       expect(resume.position).toBe('백엔드 엔지니어');
       expect(resume.domains).toContain('백엔드');
     });

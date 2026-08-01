@@ -2,7 +2,7 @@
 
 ## Overview
 
-The fixture-mode resume loader is a critical component of MorningFit's acceptance testing infrastructure. When `SCRAPE_MODE=fixture` is set, all live resume ingestion paths (Notion import, manual input, Prisma Resume table) are bypassed, and resume data is loaded directly from a golden fixture file.
+The fixture-mode resume loader is a critical component of 레쥬메치's acceptance testing infrastructure. When `SCRAPE_MODE=fixture` is set, all live resume ingestion paths (Notion import, manual input, Prisma Resume table) are bypassed, and resume data is loaded directly from a golden fixture file.
 
 ## AC 5.1 Specification
 
@@ -141,7 +141,7 @@ The fixture-mode resume loader is used by:
 
 ```json
 {
-  "name": "이재용",
+  "name": "홍길동",
   "email": "sample@example.com",
   "phone": "010-1234-5678",
   "position": "백엔드 개발자",

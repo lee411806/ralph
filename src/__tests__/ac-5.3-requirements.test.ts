@@ -391,7 +391,7 @@ describe('AC 5.3 — Requirements Validation', () => {
   describe('Requirement 8: Internationalization', () => {
     it('should support Korean characters', () => {
       const resume: Resume = {
-        name: '이재용',
+        name: '홍길동',
         email: 'jaeyong@example.com',
         position: '백엔드 엔지니어',
         experience_years: 3,
@@ -400,7 +400,7 @@ describe('AC 5.3 — Requirements Validation', () => {
       };
 
       expect(isValidResume(resume)).toBe(true);
-      expect(resume.name).toBe('이재용');
+      expect(resume.name).toBe('홍길동');
       expect(resume.position).toBe('백엔드 엔지니어');
     });
 

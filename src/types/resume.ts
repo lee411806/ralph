@@ -1,5 +1,5 @@
 /**
- * Resume schema for MorningFit
+ * Resume schema for 레쥬메치
  * Used in fixture mode and live mode resume ingestion
  */
 

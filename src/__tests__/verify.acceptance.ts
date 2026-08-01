@@ -1,5 +1,5 @@
 /**
- * MorningFit Full Acceptance Test
+ * 레쥬메치 Full Acceptance Test
  *
  * Runs as: SCRAPE_MODE=fixture npm run verify:acceptance
  *

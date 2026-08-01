@@ -8,7 +8,7 @@
 
 ## Implementation Summary
 
-This AC implements complete Notion API resume ingestion for MorningFit, enabling users to import their resume directly from a Notion page.
+This AC implements complete Notion API resume ingestion for 레쥬메치, enabling users to import their resume directly from a Notion page.
 
 ### Components Implemented
 
@@ -340,4 +340,4 @@ Once resume is imported via Notion, it's used in:
 - [AC 5.2 Specification](./docs/api.md#2-시퀀스--이력서-임포트-f1)
 - [Feature Specification](./docs/기능명세서.md#f1-이력서-프로필-등록파싱--p0--phase-1ⓒ)
 - [Notion API Docs](https://developers.notion.com/)
-- [MorningFit Architecture](./README.md)
+- [레쥬메치 Architecture](./README.md)

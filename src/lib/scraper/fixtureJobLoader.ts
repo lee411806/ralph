@@ -1,5 +1,5 @@
 /**
- * Fixture job loader — MorningFit
+ * Fixture job loader — 레쥬메치
  *
  * In SCRAPE_MODE=fixture:
  * - Reads fixtures/wanted-518.snapshot.json (50 raw records)

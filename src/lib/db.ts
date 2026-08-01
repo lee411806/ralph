@@ -1,5 +1,5 @@
 /**
- * Prisma client singleton — MorningFit
+ * Prisma client singleton — 레쥬메치
  * Reuses connection across hot reloads in development.
  */
 

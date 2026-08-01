@@ -8,7 +8,7 @@
 
 ## Implementation Summary
 
-This AC implements complete manual resume ingestion for MorningFit when Notion integration is unavailable or the user chooses direct input. Users can submit their resume through:
+This AC implements complete manual resume ingestion for 레쥬메치 when Notion integration is unavailable or the user chooses direct input. Users can submit their resume through:
 1. **JSON API** — Direct JSON submission via POST /api/resume
 2. **Form-encoded API** — HTML form submission via POST /api/resume
 3. **CLI prompts** — Command-line interface (future enhancement)

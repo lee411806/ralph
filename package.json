@@ -1,7 +1,7 @@
 {
   "name": "morningfit",
   "version": "0.1.0",
-  "description": "Resume-based job posting curation agent — MorningFit",
+  "description": "Resume-based job posting curation agent — 레쥬메치",
   "private": true,
   "scripts": {
     "dev": "next dev",

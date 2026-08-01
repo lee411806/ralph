@@ -1,5 +1,5 @@
 /**
- * JD Parser module for MorningFit
+ * JD Parser module for 레쥬메치
  * Parses raw job postings into structured JobPosting entities
  * Handles deduplication using source_job_id
  */
