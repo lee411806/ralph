@@ -4,6 +4,23 @@
 
 **MorningFit** automatically scrapes Wanted job listings, matches them against your resume using an intelligent rubric, and presents a ranked dashboard so you can focus on what matters: reviewing relevant opportunities and applying directly.
 
+## 🌐 Live Demo
+
+**임시 데모 URL (Cloudflare 터널):** https://uri-compounds-ways-needed.trycloudflare.com
+바로 대시보드 → https://uri-compounds-ways-needed.trycloudflare.com/dashboard
+
+> ⚠️ 이 URL은 로컬에서 실행 중인 앱을 Cloudflare 터널로 **임시 공개**한 거예요. 호스트 PC와 서버가 켜져 있을 때만 접속되고, 재시작하면 주소가 바뀝니다. (오프라인이면 아래 "로컬 실행" 참고)
+
+**현재 상태 (PoC):** 원티드 개발 직무(경력 0–3년) **실제 공고 594개**를 수집해 이력서와 매칭한 상태가 시연됩니다. **이력서 PDF 업로드**(`/analyze`) → 자동 파싱 → 594개 재매칭 → 대시보드 큐레이션, 각 공고는 **실제 원티드 원문으로 바로 링크**됩니다.
+
+## 🚢 Deployment
+
+| 방식 | 설명 | 지속성 |
+|---|---|---|
+| **Cloudflare 터널** | `cloudflared tunnel --url http://localhost:3000` — 로컬 앱을 그대로 임시 공개. 앱 전체(스크래핑·PDF파싱) 작동 | PC 켜져 있는 동안 |
+| **Vercel** | 이 GitHub 레포를 [vercel.com/new](https://vercel.com/new)에 import → 자동 빌드·배포 → `프로젝트.vercel.app` | 영구 (단 SQLite·파일쓰기·`pdftotext` 바이너리는 서버리스용 조정 필요) |
+| **GitHub Pages** | 매칭이 룰 기반이라 클라이언트 사이드로 정적화하면 배포 가능 | 영구·무료 (정적화 작업 필요) |
+
 ## 🎯 Core Idea
 
 1. **오버나잇 자동 수집**: Playwright로 Wanted 공고를 끝까지 스크롤하여 수집
@@ -20,7 +37,8 @@
 ### Installation
 
 ```bash
-cd /Users/jaeyong/Desktop/랄프\ 챌린지
+git clone https://github.com/lee411806/ralph.git
+cd ralph
 
 # Install dependencies
 npm install
