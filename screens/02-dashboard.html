@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MorningFit - 대시보드</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f4ff; min-height: 100vh; }
+    header { background: #1a56db; color: white; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(26,86,219,0.3); }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .logo { width: 36px; height: 36px; background: white; color: #1a56db; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+    header h1 { font-size: 20px; font-weight: 700; }
+    .header-badge { background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+    .container { max-width: 720px; margin: 0 auto; padding: 24px; }
+    .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .page-title { font-size: 22px; font-weight: 800; color: #111827; }
+    .page-subtitle { font-size: 14px; color: #6b7280; margin-top: 2px; }
+    .run-btn { background: #1a56db; color: white; border: none; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    .stats-row { display: flex; gap: 12px; margin-bottom: 24px; }
+    .stat-card { flex: 1; background: white; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+    .stat-label { font-size: 12px; color: #9ca3af; font-weight: 500; margin-bottom: 4px; }
+    .stat-value { font-size: 24px; font-weight: 800; color: #111827; }
+    .stat-value.blue { color: #1a56db; }
+    .stat-value.green { color: #059669; }
+    .job-card { background: white; border-radius: 14px; padding: 20px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); margin-bottom: 12px; display: flex; align-items: center; gap: 16px; border-left: 4px solid transparent; cursor: pointer; transition: box-shadow 0.2s; }
+    .job-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+    .job-card.strong { border-left-color: #1a56db; }
+    .job-card.good { border-left-color: #059669; }
+    .job-card.review { border-left-color: #d97706; }
+    .score-circle { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; flex-shrink: 0; }
+    .score-circle.blue { background: #eff6ff; color: #1a56db; }
+    .score-circle.green { background: #ecfdf5; color: #059669; }
+    .score-circle.amber { background: #fffbeb; color: #d97706; }
+    .job-info { flex: 1; }
+    .job-title { font-size: 16px; font-weight: 700; color: #111827; margin-bottom: 4px; }
+    .job-company { font-size: 13px; color: #6b7280; margin-bottom: 8px; }
+    .job-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag { font-size: 11px; background: #f3f4f6; color: #374151; padding: 3px 8px; border-radius: 6px; font-weight: 500; }
+    .verdict-badge { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .verdict-badge.strong { background: #eff6ff; color: #1a56db; }
+    .verdict-badge.good { background: #ecfdf5; color: #059669; }
+    .verdict-badge.review { background: #fffbeb; color: #d97706; }
+    .section-label { font-size: 13px; font-weight: 600; color: #9ca3af; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <div class="logo">M</div>
+      <h1>MorningFit</h1>
+    </div>
+    <div class="header-badge">오늘 2026-08-01</div>
+  </header>
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <div class="page-title">공고 큐레이션 대시보드</div>
+        <div class="page-subtitle">어제 밤 스캔 완료 · 47개 공고 분석</div>
+      </div>
+      <button class="run-btn">⏰ 오늘 밤 실행</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-label">수집 공고</div>
+        <div class="stat-value">47</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">강력추천</div>
+        <div class="stat-value blue">3</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">추천</div>
+        <div class="stat-value green">8</div>
+      </div>
+    </div>
+    <div class="section-label">오늘의 추천 공고</div>
+    <div class="job-card strong">
+      <div class="score-circle blue">85</div>
+      <div class="job-info">
+        <div class="job-title">백엔드 엔지니어 - AI Platform</div>
+        <div class="job-company">TechCorp · 서울 강남구</div>
+        <div class="job-tags">
+          <span class="tag">Java</span>
+          <span class="tag">Kotlin</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">AI/LLM</span>
+        </div>
+      </div>
+      <div class="verdict-badge strong">강력추천</div>
+    </div>
+    <div class="job-card good">
+      <div class="score-circle green">72</div>
+      <div class="job-info">
+        <div class="job-title">SRE 엔지니어</div>
+        <div class="job-company">CloudCo · 판교</div>
+        <div class="job-tags">
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Prometheus</span>
+          <span class="tag">SRE/DevOps</span>
+        </div>
+      </div>
+      <div class="verdict-badge good">추천</div>
+    </div>
+    <div class="job-card review">
+      <div class="score-circle amber">61</div>
+      <div class="job-info">
+        <div class="job-title">백엔드 개발자</div>
+        <div class="job-company">FinTech · 서울 여의도</div>
+        <div class="job-tags">
+          <span class="tag">Java</span>
+          <span class="tag">Spring Boot</span>
+          <span class="tag">MySQL</span>
+        </div>
+      </div>
+      <div class="verdict-badge review">검토</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MorningFit - 실행 이력</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f4ff; min-height: 100vh; }
+    header { background: #1a56db; color: white; padding: 16px 24px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px rgba(26,86,219,0.3); }
+    .logo { width: 36px; height: 36px; background: white; color: #1a56db; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+    header h1 { font-size: 20px; font-weight: 700; }
+    .container { max-width: 720px; margin: 0 auto; padding: 24px; }
+    .page-title { font-size: 22px; font-weight: 800; color: #111827; margin-bottom: 4px; }
+    .page-subtitle { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+    .summary-row { display: flex; gap: 12px; margin-bottom: 24px; }
+    .sum-card { flex: 1; background: white; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); text-align: center; }
+    .sum-val { font-size: 22px; font-weight: 800; color: #111827; }
+    .sum-lbl { font-size: 11px; color: #9ca3af; font-weight: 500; margin-top: 4px; }
+    .history-card { background: white; border-radius: 16px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); overflow: hidden; }
+    .history-header { padding: 16px 20px; border-bottom: 1px solid #f3f4f6; display: grid; grid-template-columns: 1fr 100px 80px 80px 80px 80px; gap: 8px; font-size: 12px; font-weight: 600; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.5px; }
+    .history-row { padding: 16px 20px; border-bottom: 1px solid #f9fafb; display: grid; grid-template-columns: 1fr 100px 80px 80px 80px 80px; gap: 8px; align-items: center; transition: background 0.15s; cursor: pointer; }
+    .history-row:last-child { border-bottom: none; }
+    .history-row:hover { background: #f9fafb; }
+    .run-date { font-size: 14px; font-weight: 600; color: #111827; }
+    .run-time { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+    .status-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+    .status-badge.done { background: #ecfdf5; color: #059669; }
+    .status-badge.stop { background: #fef3c7; color: #d97706; }
+    .count-val { font-size: 14px; font-weight: 600; color: #374151; }
+    .count-val.blue { color: #1a56db; }
+    .count-val.green { color: #059669; }
+    .view-btn { font-size: 12px; color: #1a56db; font-weight: 600; cursor: pointer; text-decoration: none; }
+    .expand-section { background: #f9fafb; border-top: 1px solid #f3f4f6; padding: 16px 20px; }
+    .expand-title { font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 10px; }
+    .mini-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-item { background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 6px 12px; font-size: 12px; color: #374151; }
+    .mini-score { font-weight: 700; color: #1a56db; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">M</div>
+    <h1>MorningFit</h1>
+  </header>
+  <div class="container">
+    <div class="page-title">실행 이력</div>
+    <div class="page-subtitle">지난 실행 결과를 확인합니다</div>
+    <div class="summary-row">
+      <div class="sum-card">
+        <div class="sum-val">3</div>
+        <div class="sum-lbl">총 실행</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-val" style="color:#059669">2</div>
+        <div class="sum-lbl">성공 완료</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-val" style="color:#d97706">1</div>
+        <div class="sum-lbl">안전정지</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-val" style="color:#1a56db">141</div>
+        <div class="sum-lbl">총 수집</div>
+      </div>
+    </div>
+    <div class="history-card">
+      <div class="history-header">
+        <span>실행 일시</span>
+        <span>상태</span>
+        <span>수집</span>
+        <span>분석</span>
+        <span>추천</span>
+        <span></span>
+      </div>
+      <div class="history-row">
+        <div>
+          <div class="run-date">2026-08-01</div>
+          <div class="run-time">02:04 ~ 02:41</div>
+        </div>
+        <div><span class="status-badge done">완료</span></div>
+        <div class="count-val">47</div>
+        <div class="count-val blue">47</div>
+        <div class="count-val green">11</div>
+        <a href="#" class="view-btn">보기 →</a>
+      </div>
+      <div class="expand-section">
+        <div class="expand-title">강력추천 공고 (3개)</div>
+        <div class="mini-list">
+          <div class="mini-item">백엔드 엔지니어 - AI Platform · <span class="mini-score">87점</span></div>
+          <div class="mini-item">Observability 엔지니어 · <span class="mini-score">84점</span></div>
+          <div class="mini-item">LLM 서비스 백엔드 · <span class="mini-score">81점</span></div>
+        </div>
+      </div>
+      <div class="history-row">
+        <div>
+          <div class="run-date">2026-07-31</div>
+          <div class="run-time">02:00 ~ 02:38</div>
+        </div>
+        <div><span class="status-badge done">완료</span></div>
+        <div class="count-val">50</div>
+        <div class="count-val blue">48</div>
+        <div class="count-val green">9</div>
+        <a href="#" class="view-btn">보기 →</a>
+      </div>
+      <div class="history-row">
+        <div>
+          <div class="run-date">2026-07-30</div>
+          <div class="run-time">02:00 ~ 02:18</div>
+        </div>
+        <div><span class="status-badge stop">안전정지</span></div>
+        <div class="count-val">44</div>
+        <div class="count-val blue">32</div>
+        <div class="count-val green">—</div>
+        <a href="#" class="view-btn">보기 →</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

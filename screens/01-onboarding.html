@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MorningFit - 온보딩</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f4ff; min-height: 100vh; }
+    header { background: #1a56db; color: white; padding: 16px 24px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px rgba(26,86,219,0.3); }
+    .logo { width: 36px; height: 36px; background: white; color: #1a56db; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+    header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+    .container { max-width: 480px; margin: 80px auto; padding: 0 24px; }
+    .card { background: white; border-radius: 20px; padding: 48px 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); text-align: center; }
+    .icon { font-size: 56px; margin-bottom: 24px; }
+    .card h2 { font-size: 28px; font-weight: 800; color: #111827; margin-bottom: 12px; letter-spacing: -0.5px; }
+    .card p { font-size: 16px; color: #6b7280; line-height: 1.6; margin-bottom: 36px; }
+    .btn-primary { display: block; width: 100%; padding: 16px; background: #1a56db; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 12px; transition: background 0.2s; text-decoration: none; }
+    .btn-primary:hover { background: #1447b8; }
+    .btn-secondary { display: block; width: 100%; padding: 16px; background: white; color: #1a56db; border: 2px solid #1a56db; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+    .btn-secondary:hover { background: #f0f4ff; }
+    .divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: #9ca3af; font-size: 14px; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #e5e7eb; }
+    .badge { display: inline-block; background: #eff6ff; color: #1a56db; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 20px; margin-bottom: 20px; }
+    .steps { display: flex; justify-content: center; gap: 8px; margin-top: 32px; }
+    .step { width: 8px; height: 8px; border-radius: 50%; background: #1a56db; }
+    .step.inactive { background: #d1d5db; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">M</div>
+    <h1>MorningFit</h1>
+  </header>
+  <div class="container">
+    <div class="card">
+      <div class="icon">📄</div>
+      <span class="badge">시작하기</span>
+      <h2>MorningFit 온보딩</h2>
+      <p>이력서를 등록해주세요.<br>매일 아침, 딱 맞는 공고만 큐레이션해드립니다.</p>
+      <a href="#" class="btn-primary">노션 임포트</a>
+      <div class="divider">또는</div>
+      <a href="#" class="btn-secondary">수기 입력</a>
+      <div class="steps">
+        <div class="step"></div>
+        <div class="step inactive"></div>
+        <div class="step inactive"></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

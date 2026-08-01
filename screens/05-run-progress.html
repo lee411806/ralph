@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MorningFit - 실행 진행상황</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f4ff; min-height: 100vh; }
+    header { background: #1a56db; color: white; padding: 16px 24px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px rgba(26,86,219,0.3); }
+    .logo { width: 36px; height: 36px; background: white; color: #1a56db; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+    header h1 { font-size: 20px; font-weight: 700; }
+    .live-badge { margin-left: auto; display: flex; align-items: center; gap: 6px; background: #ef4444; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    .live-dot { width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse 1s ease infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .container { max-width: 640px; margin: 0 auto; padding: 24px; }
+    .page-title { font-size: 22px; font-weight: 800; color: #111827; margin-bottom: 4px; }
+    .page-subtitle { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+    .progress-card { background: white; border-radius: 16px; padding: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .progress-label { font-size: 16px; font-weight: 700; color: #111827; }
+    .progress-pct { font-size: 28px; font-weight: 900; color: #1a56db; }
+    .progress-bar-wrap { height: 12px; background: #f3f4f6; border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, #1a56db, #3b82f6); border-radius: 6px; width: 65%; }
+    .progress-status { font-size: 14px; color: #6b7280; }
+    .progress-status strong { color: #111827; font-weight: 700; }
+    .stats-row { display: flex; gap: 12px; margin-bottom: 16px; }
+    .stat-pill { flex: 1; background: white; border-radius: 10px; padding: 12px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); text-align: center; }
+    .stat-val { font-size: 20px; font-weight: 800; color: #111827; }
+    .stat-lbl { font-size: 11px; color: #9ca3af; font-weight: 500; margin-top: 2px; }
+    .log-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    .log-title { font-size: 14px; font-weight: 700; color: #111827; margin-bottom: 14px; }
+    .log-entry { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid #f9fafb; }
+    .log-entry:last-child { border-bottom: none; }
+    .log-time { font-size: 12px; color: #9ca3af; white-space: nowrap; font-family: monospace; margin-top: 1px; }
+    .log-icon { font-size: 14px; flex-shrink: 0; }
+    .log-msg { font-size: 13px; color: #374151; line-height: 1.4; }
+    .log-msg.success { color: #059669; font-weight: 500; }
+    .log-msg.info { color: #1a56db; }
+    .stop-btn { width: 100%; padding: 14px; background: white; color: #ef4444; border: 2px solid #ef4444; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">M</div>
+    <h1>MorningFit</h1>
+    <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+  </header>
+  <div class="container">
+    <div class="page-title">실행 진행상황</div>
+    <div class="page-subtitle">2026-08-01 02:04:17 시작</div>
+    <div class="progress-card">
+      <div class="progress-header">
+        <div class="progress-label">수집 중...</div>
+        <div class="progress-pct">65%</div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar"></div>
+      </div>
+      <div class="progress-status"><strong>32 / 50</strong> 공고 수집 완료</div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-pill">
+        <div class="stat-val">32</div>
+        <div class="stat-lbl">수집됨</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-val" style="color:#059669">18</div>
+        <div class="stat-lbl">분석완료</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-val" style="color:#d97706">3</div>
+        <div class="stat-lbl">중복제거</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-val" style="color:#9ca3af">18</div>
+        <div class="stat-lbl">대기중</div>
+      </div>
+    </div>
+    <div class="log-card">
+      <div class="log-title">실행 로그</div>
+      <div class="log-entry">
+        <span class="log-time">02:04:17</span>
+        <span class="log-icon">🚀</span>
+        <span class="log-msg info">스캔 시작 — wanted.co.kr 접속</span>
+      </div>
+      <div class="log-entry">
+        <span class="log-time">02:04:21</span>
+        <span class="log-icon">✅</span>
+        <span class="log-msg success">로그인 세션 확인 완료</span>
+      </div>
+      <div class="log-entry">
+        <span class="log-time">02:04:25</span>
+        <span class="log-icon">📥</span>
+        <span class="log-msg">공고 목록 로드 중... (1/5 페이지)</span>
+      </div>
+      <div class="log-entry">
+        <span class="log-time">02:05:01</span>
+        <span class="log-icon">🔍</span>
+        <span class="log-msg">10개 공고 수집 · 중복 1개 제거</span>
+      </div>
+      <div class="log-entry">
+        <span class="log-time">02:05:44</span>
+        <span class="log-icon">🔍</span>
+        <span class="log-msg">20개 공고 수집 · 중복 2개 제거</span>
+      </div>
+      <div class="log-entry">
+        <span class="log-time">02:06:22</span>
+        <span class="log-icon">📊</span>
+        <span class="log-msg info">AI 점수 산정 중... (18개 완료)</span>
+      </div>
+      <div class="log-entry">
+        <span class="log-time">02:06:38</span>
+        <span class="log-icon">🔍</span>
+        <span class="log-msg">30개 공고 수집 중...</span>
+      </div>
+    </div>
+    <button class="stop-btn">⏹ 실행 중지</button>
+  </div>
+</body>
+</html>

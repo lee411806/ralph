@@ -1,0 +1,111 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Resume Model
+// ============================================================================
+
+model Resume {
+  id        Int       @id @default(autoincrement())
+  name      String
+  email     String    @unique
+  phone     String?
+  position  String
+  experienceYears Int
+  summary   String?
+  skills    String    @default("[]") // JSON array as string
+  domains   String    @default("[]") // JSON array as string
+  rawText   String?
+  sourceUrl String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  // Relations
+  matchResults MatchResult[]
+}
+
+// ============================================================================
+// JobPosting Model
+// ============================================================================
+
+model JobPosting {
+  id             Int       @id @default(autoincrement())
+  sourceJobId    String    @unique // Wanted job ID
+  title          String
+  company        String
+  jdText         String    // Full job description
+  wantedUrl      String
+  stacks         String    @default("[]") // JSON array as string
+  domains        String    @default("[]") // JSON array as string
+  level          String    @default("unknown") // 'junior' | 'mid' | 'senior' | 'lead' | 'unknown'
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  matchResults     MatchResult[]
+  applicationStatus ApplicationStatus?
+}
+
+// ============================================================================
+// MatchResult Model (Rubric Scoring)
+// ============================================================================
+
+model MatchResult {
+  id           Int       @id @default(autoincrement())
+  jobPostingId Int
+  resumeId     Int
+  domainScore  Int       // 0-100
+  stackScore   Int       // 0-100
+  levelScore   Int       // 0-100
+  keywordScore Int       // 0-100
+  totalScore   Int       // Weighted average 0-100
+  verdict      String    // 'strong-fit' | 'fit' | 'weak-fit' | 'insufficient-evidence'
+  rationale    String    // Claude's explanation
+  gaps         String    @default("[]") // JSON array as string
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // Relations
+  jobPosting JobPosting @relation(fields: [jobPostingId], references: [id], onDelete: Cascade)
+  resume     Resume     @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+
+  @@unique([jobPostingId, resumeId])
+}
+
+// ============================================================================
+// ApplicationStatus Model
+// ============================================================================
+
+model ApplicationStatus {
+  id           Int       @id @default(autoincrement())
+  jobPostingId Int       @unique
+  status       String    @default("new") // 'new' | 'interest' | 'applied' | 'skip' | 'pending'
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // Relations
+  jobPosting JobPosting @relation(fields: [jobPostingId], references: [id], onDelete: Cascade)
+}
+
+// ============================================================================
+// Run Model (Pipeline Execution Tracking)
+// ============================================================================
+
+model Run {
+  id          Int       @id @default(autoincrement())
+  status      String    @default("running") // 'running' | 'done' | 'safestop'
+  rawCount    Int       @default(0)
+  uniqueCount Int       @default(0)
+  scoredCount Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}

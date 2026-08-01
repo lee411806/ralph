@@ -1,0 +1,114 @@
+// Prisma Schema — MorningFit
+// Database: SQLite (local, single-user)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Resume {
+  id               Int           @id @default(autoincrement())
+  name             String
+  email            String
+  phone            String?
+  position         String
+  experience_years Int
+  summary          String?
+  skills           String        // JSON array stored as string
+  domains          String        // JSON array stored as string
+  raw_text         String?
+  source_url       String?
+  created_at       DateTime      @default(now())
+  updated_at       DateTime      @updatedAt
+  match_results    MatchResult[]
+}
+
+model SavedSearch {
+  id            Int      @id @default(autoincrement())
+  name          String
+  source_url    String
+  filters       String?  // JSON
+  schedule_cron String?
+  active        Boolean  @default(true)
+  created_at    DateTime @default(now())
+  runs          Run[]
+}
+
+model Run {
+  id              Int          @id @default(autoincrement())
+  saved_search_id Int?
+  source_url      String
+  status          String       @default("running") // running|done|failed|safestop
+  started_at      DateTime     @default(now())
+  finished_at     DateTime?
+  total_scraped   Int          @default(0)
+  total_new       Int          @default(0)
+  total_matched   Int          @default(0)
+  error_msg       String?
+  saved_search    SavedSearch? @relation(fields: [saved_search_id], references: [id])
+  job_postings    JobPosting[] @relation("FirstSeenRun")
+  match_results   MatchResult[]
+}
+
+model JobPosting {
+  id                 Int               @id @default(autoincrement())
+  source             String            @default("wanted")
+  source_job_id      String            @unique
+  url                String
+  title              String
+  company            String
+  position           String?
+  employment_type    String?
+  experience_min     Int?
+  experience_max     Int?
+  location           String?
+  stack              String?           // JSON array
+  requirements_text  String?
+  preferred_text     String?
+  raw_jd             String?
+  first_seen_run_id  Int?
+  scraped_at         DateTime          @default(now())
+  first_seen_run     Run?              @relation("FirstSeenRun", fields: [first_seen_run_id], references: [id])
+  match_results      MatchResult[]
+  application_status ApplicationStatus?
+}
+
+model MatchResult {
+  id              Int        @id @default(autoincrement())
+  run_id          Int
+  job_posting_id  Int
+  resume_id       Int
+  total_score     Int        @default(0)
+  domain_score    Int        @default(0)
+  stack_score     Int        @default(0)
+  level_score     Int        @default(0)
+  keyword_score   Int        @default(0)
+  reasons         String     @default("[]") // JSON array
+  gaps            String     @default("[]") // JSON array
+  verdict         String     @default("weak-fit") // strong-fit|fit|weak-fit|insufficient-evidence
+  matched_at      DateTime   @default(now())
+  run             Run        @relation(fields: [run_id], references: [id])
+  job_posting     JobPosting @relation(fields: [job_posting_id], references: [id])
+  resume          Resume     @relation(fields: [resume_id], references: [id])
+
+  @@unique([run_id, job_posting_id])
+}
+
+model ApplicationStatus {
+  id             Int        @id @default(autoincrement())
+  job_posting_id Int        @unique
+  status         String     @default("new") // new|interested|hold|applied|excluded
+  note           String?
+  updated_at     DateTime   @updatedAt
+  job_posting    JobPosting @relation(fields: [job_posting_id], references: [id])
+}
+
+model Setting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String // JSON
+}

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MorningFit — 와이어프레임</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --txt:#e7eaf0; --muted:#9aa3b2; --accent:#5b8cff; --accent2:#7c5bff;
+    --good:#37c98b; --warn:#ffb020; --skip:#6b7280; --strong:#37c98b;
+    --chip:#232834; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"Pretendard","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+  a{color:inherit;text-decoration:none}
+  .topbar{display:flex;align-items:center;gap:20px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+  .logo{font-weight:800;font-size:18px;letter-spacing:-.3px}
+  .logo small{color:var(--muted);font-weight:500;margin-left:8px;font-size:12px}
+  .nav{display:flex;gap:6px;margin-left:8px}
+  .nav a{padding:8px 12px;border-radius:8px;color:var(--muted);font-size:14px}
+  .nav a.on{background:var(--panel2);color:var(--txt)}
+  .spacer{flex:1}
+  .lastrun{font-size:12px;color:var(--muted);text-align:right;line-height:1.4}
+  .btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;font-size:14px;cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+  .btn.ghost{background:var(--chip);color:var(--txt)}
+  .btn.mini{padding:7px 11px;font-size:13px;border-radius:8px}
+  .layout{display:grid;grid-template-columns:230px 1fr 380px;gap:18px;padding:18px 22px;align-items:start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  /* filters */
+  .filters{padding:16px}
+  .filters h4{margin:0 0 10px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .fgroup{margin-bottom:16px}
+  .chiprow{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;color:var(--muted);cursor:pointer}
+  .chip.on{background:rgba(91,140,255,.16);border-color:var(--accent);color:#cdd9ff}
+  .slider{width:100%}
+  /* list */
+  .listhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .listhead h2{margin:0;font-size:18px}
+  .listhead .sub{color:var(--muted);font-size:13px}
+  .sortsel{background:var(--chip);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:13px}
+  .job{display:grid;grid-template-columns:64px 1fr auto;gap:14px;padding:16px;margin-bottom:12px;cursor:pointer;transition:.15s}
+  .job:hover{border-color:var(--accent)}
+  .job.sel{border-color:var(--accent);box-shadow:var(--shadow)}
+  .ring{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px;
+    background:conic-gradient(var(--good) calc(var(--s)*1%),#2a2f3a 0);position:relative}
+  .ring::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--panel)}
+  .ring span{position:relative;z-index:1}
+  .job .co{color:var(--muted);font-size:13px;margin-bottom:2px}
+  .job .ti{font-weight:700;font-size:15.5px;margin-bottom:8px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tag{background:var(--chip);border-radius:6px;padding:3px 8px;font-size:11.5px;color:var(--muted)}
+  .tag.hit{background:rgba(55,201,139,.14);color:#8ff0c4}
+  .why{font-size:12.5px;color:var(--muted);line-height:1.5}
+  .rt{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .badge{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:999px}
+  .b-strong{background:rgba(55,201,139,.16);color:#8ff0c4}
+  .b-good{background:rgba(91,140,255,.16);color:#bcd0ff}
+  .b-maybe{background:rgba(255,176,32,.16);color:#ffd98a}
+  .status{font-size:11.5px;color:var(--muted)}
+  /* detail */
+  .detail{padding:18px;position:sticky;top:78px}
+  .detail .co{color:var(--muted);font-size:13px}
+  .detail h3{margin:4px 0 4px;font-size:19px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+  .score-break{margin:14px 0}
+  .axis{margin-bottom:11px}
+  .axis .lab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  .bar{height:8px;background:#2a2f3a;border-radius:6px;overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .sec{margin:16px 0}
+  .sec h5{margin:0 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .li{display:flex;gap:8px;font-size:13px;line-height:1.5;margin-bottom:6px}
+  .li.ok::before{content:"✓";color:var(--good)}
+  .li.gap::before{content:"△";color:var(--warn)}
+  .actions{display:flex;gap:8px;margin-top:16px}
+  .statusbtns{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+  .note{padding:8px 12px;background:var(--panel2);border-radius:8px;font-size:12px;color:var(--muted);margin-top:14px;border:1px dashed var(--line)}
+  .anno{position:fixed;bottom:14px;left:14px;background:rgba(124,91,255,.14);border:1px solid var(--accent2);color:#cdbfff;font-size:12px;padding:8px 12px;border-radius:8px}
+  @media(max-width:1100px){.layout{grid-template-columns:1fr}.filters,.detail{position:static}}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo">🌅 MorningFit <small>이력서 맞춤 채용 큐레이터</small></div>
+    <nav class="nav">
+      <a class="on" href="#">대시보드</a>
+      <a href="#">실행 이력</a>
+      <a href="#">설정</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="lastrun">마지막 실행 · 오늘 07:12 완료<br>신규 <b style="color:var(--txt)">38</b> · 강력추천 <b style="color:var(--good)">6</b></div>
+    <button class="btn primary">🌙 오늘 밤 실행</button>
+  </div>
+
+  <div class="layout">
+    <!-- 필터 -->
+    <aside class="card filters">
+      <h4>필터</h4>
+      <div class="fgroup">
+        <div class="chiprow">
+          <span class="chip on">신규만</span>
+          <span class="chip">전체</span>
+        </div>
+      </div>
+      <div class="fgroup">
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:7px">판정</div>
+        <div class="chiprow">
+          <span class="chip on">강력추천</span><span class="chip on">추천</span>
+          <span class="chip">검토</span><span class="chip">스킵</span>
+        </div>
+      </div>
+      <div class="fgroup">
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:7px">도메인(소프트)</div>
+        <div class="chiprow">
+          <span class="chip on">AI/LLM</span><span class="chip on">SRE/관측</span>
+          <span class="chip">백엔드</span><span class="chip">기타</span>
+        </div>
+      </div>
+      <div class="fgroup">
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:7px">최소 적합도 · 55+</div>
+        <input class="slider" type="range" min="0" max="100" value="55">
+      </div>
+      <div class="fgroup">
+        <div style="font-size:12.5px;color:var(--muted);margin-bottom:7px">상태</div>
+        <div class="chiprow">
+          <span class="chip">관심</span><span class="chip">지원함</span><span class="chip">보류</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 랭킹 리스트 -->
+    <main>
+      <div class="listhead">
+        <div><h2>오늘의 큐레이션</h2><div class="sub">247개 수집 · 적합도순 · 신규 38</div></div>
+        <select class="sortsel"><option>적합도 높은순</option><option>최신순</option></select>
+      </div>
+
+      <div class="card job sel" style="--s:92">
+        <div class="ring"><span>92</span></div>
+        <div>
+          <div class="co">토스 · SRE 팀</div>
+          <div class="ti">Site Reliability Engineer (주니어)</div>
+          <div class="tags"><span class="tag hit">Prometheus</span><span class="tag hit">Grafana</span><span class="tag hit">Loki</span><span class="tag hit">Docker</span><span class="tag">Kubernetes</span></div>
+          <div class="why">관측 스택(Prometheus·Grafana·Loki) 3종 정확 일치 · 경력 0~3년 부합 · 성능 병목 진단 경험 강조와 매칭</div>
+        </div>
+        <div class="rt"><span class="badge b-strong">강력추천</span><span class="status">● 신규</span></div>
+      </div>
+
+      <div class="card job" style="--s:84">
+        <div class="ring" style="--s:84"><span>84</span></div>
+        <div>
+          <div class="co">뤼튼테크놀로지스 · AI 플랫폼</div>
+          <div class="ti">Backend Engineer — LLM/MCP 인프라</div>
+          <div class="tags"><span class="tag hit">MCP</span><span class="tag hit">LLM</span><span class="tag hit">Spring</span><span class="tag">Python</span></div>
+          <div class="why">MCP 서버 설계·LLM 지식그래프 경험과 강하게 매칭 · 스택 Spring 겹침 · <b>부족</b>: Python 주력 요구</div>
+        </div>
+        <div class="rt"><span class="badge b-strong">강력추천</span><span class="status">● 신규</span></div>
+      </div>
+
+      <div class="card job" style="--s:71">
+        <div class="ring" style="--s:71"><span>71</span></div>
+        <div>
+          <div class="co">당근 · 데이터플랫폼</div>
+          <div class="ti">Backend Developer (Java/Kotlin)</div>
+          <div class="tags"><span class="tag hit">Kotlin</span><span class="tag hit">PostgreSQL</span><span class="tag hit">대용량</span><span class="tag">Kafka</span></div>
+          <div class="why">Kotlin·PostgreSQL·대용량 배치 경험 매칭 · 도메인은 AI/SRE와 약간 거리(소프트 감점) · 경력 부합</div>
+        </div>
+        <div class="rt"><span class="badge b-good">추천</span><span class="status">☆ 관심</span></div>
+      </div>
+
+      <div class="card job" style="--s:58">
+        <div class="ring" style="--s:58"><span>58</span></div>
+        <div>
+          <div class="co">A사 · 백엔드</div>
+          <div class="ti">Java Backend (커머스)</div>
+          <div class="tags"><span class="tag hit">Java</span><span class="tag hit">Spring</span><span class="tag">MSA</span></div>
+          <div class="why">스택 일치 양호 · 도메인 무관(배제 아님, 가중치만↓) · <b>부족</b>: 관측/AI 키워드 없음</div>
+        </div>
+        <div class="rt"><span class="badge b-good">추천</span><span class="status">● 신규</span></div>
+      </div>
+    </main>
+
+    <!-- 상세 -->
+    <aside class="card detail">
+      <div class="co">토스 · SRE 팀</div>
+      <h3>Site Reliability Engineer (주니어)</h3>
+      <div class="meta">
+        <span class="tag">경력 0~3년</span><span class="tag">서울 강남</span><span class="tag">정규직</span>
+      </div>
+
+      <div class="score-break">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:12px">
+          <span style="font-size:30px;font-weight:800;color:var(--good)">92</span>
+          <span style="color:var(--muted);font-size:13px">/ 100 · 강력추천</span>
+        </div>
+        <div class="axis"><div class="lab"><span>도메인 적합 (소프트)</span><span>28/30</span></div><div class="bar"><i style="width:93%"></i></div></div>
+        <div class="axis"><div class="lab"><span>기술스택 일치</span><span>29/30</span></div><div class="bar"><i style="width:97%"></i></div></div>
+        <div class="axis"><div class="lab"><span>경력 레벨 적합</span><span>20/20</span></div><div class="bar"><i style="width:100%"></i></div></div>
+        <div class="axis"><div class="lab"><span>키워드/역량</span><span>15/20</span></div><div class="bar"><i style="width:75%"></i></div></div>
+      </div>
+
+      <div class="sec">
+        <h5>매칭 근거</h5>
+        <div class="li ok">관측 3종(Prometheus·Grafana·Loki) 실무 경험이 JD 핵심요건과 정확 일치</div>
+        <div class="li ok">"분석 API 84,684ms→288ms" 성능 병목 진단 경험이 SRE 직무와 강한 연관</div>
+        <div class="li ok">경력 0~3년·주니어 채용 범위에 부합</div>
+      </div>
+      <div class="sec">
+        <h5>부족점 / 갭</h5>
+        <div class="li gap">Kubernetes 운영 경험은 JD 우대사항 대비 얕음(Docker 중심)</div>
+        <div class="li gap">온콜/장애대응 실전 이력은 이력서에 명시 적음</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" style="flex:1">🔗 원티드에서 열기</button>
+        <button class="btn ghost mini">JD 원문</button>
+      </div>
+      <div class="statusbtns">
+        <button class="btn ghost mini">☆ 관심</button>
+        <button class="btn ghost mini">✅ 지원함</button>
+        <button class="btn ghost mini">⏸ 보류</button>
+        <button class="btn ghost mini">✕ 제외</button>
+      </div>
+      <div class="note">⚠️ 지원은 원티드에서 <b>직접</b> 진행됩니다. 앱은 상태만 기록하며 자동 지원하지 않습니다.</div>
+    </aside>
+  </div>
+
+  <div class="anno">🔎 와이어프레임(hi-fi) · 실제 데이터는 이재용 님 프로필 기준 예시</div>
+</body>
+</html>

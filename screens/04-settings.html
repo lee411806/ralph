@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MorningFit - 설정</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f0f4ff; min-height: 100vh; }
+    header { background: #1a56db; color: white; padding: 16px 24px; display: flex; align-items: center; gap: 12px; box-shadow: 0 2px 8px rgba(26,86,219,0.3); }
+    .logo { width: 36px; height: 36px; background: white; color: #1a56db; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; }
+    header h1 { font-size: 20px; font-weight: 700; }
+    .container { max-width: 640px; margin: 0 auto; padding: 24px; }
+    .page-title { font-size: 22px; font-weight: 800; color: #111827; margin-bottom: 4px; }
+    .page-subtitle { font-size: 14px; color: #6b7280; margin-bottom: 24px; }
+    .section { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 1px 6px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    .section-title { font-size: 15px; font-weight: 700; color: #111827; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+    input[type="text"], input[type="url"], input[type="time"] { width: 100%; padding: 10px 14px; border: 1.5px solid #e5e7eb; border-radius: 10px; font-size: 14px; color: #111827; background: #fafafa; outline: none; }
+    input:focus { border-color: #1a56db; background: white; }
+    .weight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .weight-item { background: #f9fafb; border-radius: 10px; padding: 14px; }
+    .weight-label { font-size: 12px; font-weight: 600; color: #6b7280; margin-bottom: 6px; }
+    .weight-input-row { display: flex; align-items: center; gap: 8px; }
+    .weight-val { font-size: 20px; font-weight: 800; color: #1a56db; width: 40px; }
+    .weight-slider { flex: 1; height: 4px; }
+    .total-weight { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #eff6ff; border-radius: 10px; margin-top: 12px; }
+    .total-weight-label { font-size: 13px; font-weight: 600; color: #374151; }
+    .total-weight-val { font-size: 16px; font-weight: 800; color: #1a56db; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f3f4f6; }
+    .toggle-row:last-child { border-bottom: none; }
+    .toggle-label { font-size: 14px; color: #111827; font-weight: 500; }
+    .toggle-desc { font-size: 12px; color: #9ca3af; margin-top: 2px; }
+    .toggle { width: 44px; height: 24px; background: #1a56db; border-radius: 12px; position: relative; flex-shrink: 0; }
+    .toggle::after { content: ''; position: absolute; width: 18px; height: 18px; background: white; border-radius: 50%; top: 3px; right: 4px; }
+    .toggle.off { background: #d1d5db; }
+    .toggle.off::after { right: auto; left: 3px; }
+    .save-btn { width: 100%; padding: 16px; background: #1a56db; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">M</div>
+    <h1>MorningFit</h1>
+  </header>
+  <div class="container">
+    <div class="page-title">실행 설정</div>
+    <div class="page-subtitle">스캔 대상과 평가 기준을 설정합니다</div>
+    <div class="section">
+      <div class="section-title">🎯 스캔 대상</div>
+      <div class="field">
+        <label>원티드 검색 URL</label>
+        <input type="url" value="https://www.wanted.co.kr/search?query=백엔드&experience=0&job_sort=job.latest_order">
+      </div>
+      <div class="field">
+        <label>최대 수집 공고 수</label>
+        <input type="text" value="50">
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">⚖️ 루브릭 가중치 (합계 = 100)</div>
+      <div class="weight-grid">
+        <div class="weight-item">
+          <div class="weight-label">도메인 (Domain)</div>
+          <div class="weight-input-row">
+            <div class="weight-val">30</div>
+            <input type="range" class="weight-slider" min="0" max="50" value="30">
+          </div>
+        </div>
+        <div class="weight-item">
+          <div class="weight-label">기술스택 (Stack)</div>
+          <div class="weight-input-row">
+            <div class="weight-val">30</div>
+            <input type="range" class="weight-slider" min="0" max="50" value="30">
+          </div>
+        </div>
+        <div class="weight-item">
+          <div class="weight-label">경력레벨 (Level)</div>
+          <div class="weight-input-row">
+            <div class="weight-val">20</div>
+            <input type="range" class="weight-slider" min="0" max="40" value="20">
+          </div>
+        </div>
+        <div class="weight-item">
+          <div class="weight-label">키워드 (Keyword)</div>
+          <div class="weight-input-row">
+            <div class="weight-val">20</div>
+            <input type="range" class="weight-slider" min="0" max="40" value="20">
+          </div>
+        </div>
+      </div>
+      <div class="total-weight">
+        <span class="total-weight-label">합계</span>
+        <span class="total-weight-val">100 / 100</span>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">⏰ 스케줄 설정</div>
+      <div class="field">
+        <label>자동 실행 시간</label>
+        <input type="time" value="02:00">
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">매일 자동 실행</div>
+          <div class="toggle-desc">지정 시각에 자동으로 스캔 실행</div>
+        </div>
+        <div class="toggle"></div>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">안전 정지 알림</div>
+          <div class="toggle-desc">로그인 만료 시 알림 전송</div>
+        </div>
+        <div class="toggle"></div>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-label">아침 요약 알림</div>
+          <div class="toggle-desc">오전 7시에 큐레이션 결과 요약</div>
+        </div>
+        <div class="toggle off"></div>
+      </div>
+    </div>
+    <button class="save-btn">설정 저장</button>
+  </div>
+</body>
+</html>
