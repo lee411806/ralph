@@ -4,6 +4,12 @@
 
 **레쥬메치** automatically scrapes Wanted job listings, matches them against your resume using an intelligent rubric, and presents a ranked dashboard so you can focus on what matters: reviewing relevant opportunities and applying directly.
 
+## 🎬 Demo
+
+![레쥬메치 데모](./demo/demo.gif)
+
+> 대시보드(원티드 실공고 594개, 이력서 적합도순) → 공고 상세(도메인/스택/경력/키워드 점수 + 매칭 근거) 흐름
+
 ## 🌐 Live Demo
 
 **임시 데모 URL (Cloudflare 터널):** https://uri-compounds-ways-needed.trycloudflare.com
